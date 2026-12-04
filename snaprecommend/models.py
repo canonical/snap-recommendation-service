@@ -45,6 +45,7 @@ class Snap(db.Model):
     excluded: Mapped[bool] = mapped_column(Boolean, default=False)
     date_published: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     categories: Mapped[Optional[JSON]] = mapped_column(JSON, nullable=True)
+    origin: Mapped[Optional[str]] = mapped_column(String, nullable=True)
 
 
 class RecommendationCategory(db.Model):

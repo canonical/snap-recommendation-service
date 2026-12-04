@@ -5,7 +5,6 @@ from flask import Flask
 from sqlalchemy.pool import StaticPool
 
 from snaprecommend import db
-from collector.main import featured_selection_due
 from collector.schedule import (
     describe_schedule,
     next_occurrence,
@@ -55,7 +54,7 @@ def test_describe_schedule():
 
 
 def test_due_when_never_run(app):
-    assert featured_selection_due() is True
+    assert selection_due(_utc(2026, 8, 26)) is True
 
 
 def test_not_due_before_first_run_schedule(app):

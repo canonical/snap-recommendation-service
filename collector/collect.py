@@ -25,6 +25,7 @@ FIELDS = (
     "developer_validation",
     "license",
     "sections",
+    "origin",
 )
 
 URL = f"https://api.snapcraft.io/api/v1/snaps/search?fields={','.join(FIELDS)}&scope=wide&confinement=strict,classic"
@@ -61,6 +62,7 @@ def parse_snap_from_response(snap: dict) -> dict:
         "last_updated": datetime.datetime.fromisoformat(snap["last_updated"].replace("Z", "+00:00")),
         "date_published": datetime.datetime.fromisoformat(snap["date_published"].replace("Z", "+00:00")) if snap.get("date_published") else None,
         "categories": snap.get("sections"),
+        "origin": snap.get("origin"),
     }
 
 
@@ -157,6 +159,7 @@ def bulk_upsert_snaps(session: Session, snaps: list):
                 "last_updated": stmt.excluded.last_updated,
                 "date_published": stmt.excluded.date_published,
                 "categories": stmt.excluded.categories,
+                "origin": stmt.excluded.origin,
                 # created_at is intentionally excluded to preserve the original value
             },
         )

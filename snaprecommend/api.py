@@ -634,6 +634,7 @@ def serialize_snap(snap: Snap) -> dict:
         "website": snap.website,
         "contact": snap.contact,
         "publisher": snap.publisher,
+        "origin": snap.origin,
         "revision": snap.revision,
         "links": snap.links,
         "media": snap.media,
